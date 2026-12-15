@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+# The installed command is a symlink to this launcher within the app bundle.
+if [ -L "$0" ]; then
+    target=$(readlink "$0")
+    case "$target" in
+        /*) launcher=$target ;;
+        *) launcher=$(dirname "$0")/$target ;;
+    esac
+else
+    launcher=$0
+fi
+exec /usr/bin/python3 -B "$(dirname "$launcher")/voice.py" "$@"
